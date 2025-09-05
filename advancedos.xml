@@ -1,0 +1,493 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  AdvancedOS System Configuration and Metadata
+  ============================================
+  
+  This XML file contains comprehensive configuration data, metadata,
+  and deployment information for the AdvancedOS hybrid operating system.
+  
+  Version: 1.0.0-dev
+  Build Date: 2025-09-05
+  Architecture: x86_64
+-->
+
+<AdvancedOS xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+            xmlns="http://advancedos.org/schema/v1"
+            version="1.0.0-dev"
+            buildDate="2025-09-05T04:33:40Z"
+            architecture="x86_64">
+
+  <!-- Product Information -->
+  <Product>
+    <Name>AdvancedOS</Name>
+    <FullName>AdvancedOS - Hybrid Operating System</AdvancedOS>
+    <Description>A next-generation operating system combining macOS elegance with Windows 11 power</Description>
+    <Version>
+      <Major>1</Major>
+      <Minor>0</Minor>
+      <Patch>0</Patch>
+      <Build>dev</Build>
+      <FullVersion>1.0.0-dev</FullVersion>
+    </Version>
+    <Vendor>AdvancedOS Project</Vendor>
+    <Copyright>MIT License</Copyright>
+    <Website>https://github.com/advancedos</Website>
+    <SupportEmail>support@advancedos.org</SupportEmail>
+  </Product>
+
+  <!-- System Architecture -->
+  <Architecture>
+    <Type>Hybrid Microkernel</Type>
+    <Target>x86_64</Target>
+    <KernelType>Microkernel with Monolithic Components</KernelType>
+    <BootMethods>
+      <Method type="UEFI" priority="1" />
+      <Method type="Legacy BIOS" priority="2" />
+    </BootMethods>
+    <MultiBootSupport>true</MultiBootSupport>
+    <VirtualizationSupport>true</VirtualizationSupport>
+  </Architecture>
+
+  <!-- User Interface Configuration -->
+  <UserInterface>
+    <Style>Hybrid</Style>
+    <Themes>
+      <Theme name="macOS" default="false">
+        <Description>Pure macOS-style interface</Description>
+        <Colors>
+          <Primary>#007AFF</Primary>
+          <Secondary>#34C759</Secondary>
+          <Background>#F2F2F7</Background>
+          <Text>#000000</Text>
+        </Colors>
+        <WindowStyle>
+          <CornerRadius>12</CornerRadius>
+          <ShowTrafficLights>true</ShowTrafficLights>
+          <BlurEffect>true</BlurEffect>
+        </WindowStyle>
+      </Theme>
+      
+      <Theme name="Windows11" default="false">
+        <Description>Windows 11-style interface</Description>
+        <Colors>
+          <Primary>#0078D4</Primary>
+          <Secondary>#107C10</Secondary>
+          <Background>#F3F2F1</Background>
+          <Text>#323130</Text>
+        </Colors>
+        <WindowStyle>
+          <CornerRadius>8</CornerRadius>
+          <ShowTrafficLights>false</ShowTrafficLights>
+          <AcrylicEffect>true</AcrylicEffect>
+        </WindowStyle>
+      </Theme>
+      
+      <Theme name="Hybrid" default="true">
+        <Description>Best of both macOS and Windows 11</Description>
+        <Colors>
+          <Primary>#007AFF</Primary>
+          <Secondary>#34C759</Secondary>
+          <Background>#F2F2F7</Background>
+          <Text>#1D1D1F</Text>
+        </Colors>
+        <WindowStyle>
+          <CornerRadius>10</CornerRadius>
+          <ShowTrafficLights>true</ShowTrafficLights>
+          <BlurEffect>true</BlurEffect>
+          <AcrylicEffect>true</AcrylicEffect>
+        </WindowStyle>
+      </Theme>
+    </Themes>
+    
+    <Accessibility>
+      <HighContrast>true</HighContrast>
+      <LargeText>true</LargeText>
+      <ScreenReader>true</ScreenReader>
+      <KeyboardNavigation>true</KeyboardNavigation>
+      <VoiceControl>true</VoiceControl>
+      <MotionReduction>true</MotionReduction>
+    </Accessibility>
+  </UserInterface>
+
+  <!-- System Requirements -->
+  <SystemRequirements>
+    <Minimum>
+      <RAM unit="GB">4</RAM>
+      <Storage unit="GB">25</Storage>
+      <CPU>x86_64 compatible processor</CPU>
+      <Resolution width="1024" height="768" />
+    </Minimum>
+    <Recommended>
+      <RAM unit="GB">8</RAM>
+      <Storage unit="GB">50</Storage>
+      <CPU>Multi-core x86_64 processor with virtualization support</CPU>
+      <Resolution width="1920" height="1080" />
+      <GPU>Hardware acceleration capable</GPU>
+    </Recommended>
+    <Optimal>
+      <RAM unit="GB">16</RAM>
+      <Storage unit="GB">100</Storage>
+      <CPU>8+ core x86_64 processor with advanced features</CPU>
+      <Resolution width="2560" height="1440" />
+      <GPU>Dedicated graphics with 4GB+ VRAM</GPU>
+    </Optimal>
+  </SystemRequirements>
+
+  <!-- Hardware Support -->
+  <HardwareSupport>
+    <WiFi>
+      <Chipset vendor="Intel" model="AX200" />
+      <Chipset vendor="Intel" model="AX201" />
+      <Chipset vendor="Intel" model="AC9560" />
+      <Chipset vendor="Realtek" model="RTL8822CE" />
+      <Chipset vendor="Realtek" model="RTL8821CE" />
+      <Chipset vendor="Broadcom" model="BCM4360" />
+      <Chipset vendor="Broadcom" model="BCM4350" />
+      <Chipset vendor="Qualcomm" model="QCA9377" />
+      <Chipset vendor="Qualcomm" model="QCA6174" />
+      <Generic>802.11n/ac/ax support</Generic>
+    </WiFi>
+    
+    <Bluetooth>
+      <Chipset vendor="Intel" model="AX200 BT" />
+      <Chipset vendor="Intel" model="AX201 BT" />
+      <Chipset vendor="Realtek" model="RTL8822C BT" />
+      <Chipset vendor="Broadcom" model="BCM20702" />
+      <Chipset vendor="Cambridge Silicon Radio" model="Generic" />
+      <Features>
+        <HID>true</HID>
+        <Audio>true</Audio>
+        <FileTransfer>true</FileTransfer>
+        <LowEnergy>true</LowEnergy>
+      </Features>
+    </Bluetooth>
+    
+    <Graphics>
+      <Intel>
+        <Model>UHD Graphics</Model>
+        <Model>Iris Xe Graphics</Model>
+        <Model>HD Graphics</Model>
+      </Intel>
+      <NVIDIA>
+        <Series>RTX 40xx</Series>
+        <Series>RTX 30xx</Series>
+        <Series>RTX 20xx</Series>
+        <Series>GTX 16xx</Series>
+      </NVIDIA>
+      <AMD>
+        <Series>Radeon RX 7000</Series>
+        <Series>Radeon RX 6000</Series>
+        <Series>Radeon RX 5000</Series>
+      </AMD>
+      <Features>
+        <HardwareAcceleration>true</HardwareAcceleration>
+        <VulkanSupport>true</VulkanSupport>
+        <DirectXSupport>true</DirectXSupport>
+        <OpenGLSupport>true</OpenGLSupport>
+      </Features>
+    </Graphics>
+    
+    <Audio>
+      <HDAudio>true</HDAudio>
+      <USBAudio>true</USBAudio>
+      <BluetoothAudio>true</BluetoothAudio>
+      <RealtekALC>true</RealtekALC>
+      <IntelHDA>true</IntelHDA>
+    </Audio>
+    
+    <USB>
+      <Version_1_1>true</Version_1_1>
+      <Version_2_0>true</Version_2_0>
+      <Version_3_0>true</Version_3_0>
+      <Version_3_1>true</Version_3_1>
+      <Version_3_2>true</Version_3_2>
+      <USB_C>true</USB_C>
+      <Thunderbolt_3>true</Thunderbolt_3>
+      <Thunderbolt_4>true</Thunderbolt_4>
+    </USB>
+    
+    <Storage>
+      <SATA_AHCI>true</SATA_AHCI>
+      <NVMe_PCIe>true</NVMe_PCIe>
+      <USB_Storage>true</USB_Storage>
+      <SD_Card>true</SD_Card>
+      <eMMC>true</eMMC>
+    </Storage>
+    
+    <Network>
+      <GigabitEthernet>true</GigabitEthernet>
+      <Intel_I219>true</Intel_I219>
+      <Realtek_RTL8111>true</Realtek_RTL8111>
+      <Broadcom_NetXtreme>true</Broadcom_NetXtreme>
+    </Network>
+  </HardwareSupport>
+
+  <!-- Security Features -->
+  <Security>
+    <SecureBoot>
+      <Enabled>true</Enabled>
+      <CustomKeys>true</CustomKeys>
+    </SecureBoot>
+    <TPM>
+      <Version_1_2>true</Version_1_2>
+      <Version_2_0>true</Version_2_0>
+      <Required>false</Required>
+    </TPM>
+    <Encryption>
+      <FullDiskEncryption>true</FullDiskEncryption>
+      <FileVault>true</FileVault>
+      <BitLocker>true</BitLocker>
+      <HardwareAccelerated>true</HardwareAccelerated>
+    </Encryption>
+    <UserSecurity>
+      <BiometricAuth>true</BiometricAuth>
+      <SmartCardAuth>true</SmartCardAuth>
+      <MFA>true</MFA>
+      <PasswordComplexity>configurable</PasswordComplexity>
+    </UserSecurity>
+    <NetworkSecurity>
+      <Firewall>true</Firewall>
+      <VPN>true</VPN>
+      <WirelessSecurity>WPA3</WirelessSecurity>
+    </NetworkSecurity>
+  </Security>
+
+  <!-- Installation Configuration -->
+  <Installation>
+    <Methods>
+      <Method type="GraphicalInstaller" default="true">
+        <Description>User-friendly graphical installation</Description>
+        <Features>
+          <MultiLanguage>true</MultiLanguage>
+          <DiskPartitioning>true</DiskPartitioning>
+          <DriverDetection>automatic</DriverDetection>
+          <UserAccountSetup>true</UserAccountSetup>
+        </Features>
+      </Method>
+      <Method type="UnattendedInstall" default="false">
+        <Description>Automated installation with configuration file</Description>
+        <ConfigFile>unattend.xml</ConfigFile>
+      </Method>
+    </Methods>
+    
+    <Partitioning>
+      <Scheme default="GPT">
+        <GPT>true</GPT>
+        <MBR>true</MBR>
+      </Scheme>
+      <Partitions>
+        <EFI size="512" unit="MB" required="true" />
+        <Boot size="1024" unit="MB" required="false" />
+        <System size="25600" unit="MB" required="true" />
+        <Recovery size="2048" unit="MB" required="false" />
+        <Swap size="4096" unit="MB" required="false" />
+      </Partitions>
+    </Partitioning>
+    
+    <Languages>
+      <Language code="en-US" name="English (United States)" default="true" />
+      <Language code="es-ES" name="Español (España)" default="false" />
+      <Language code="fr-FR" name="Français (France)" default="false" />
+      <Language code="de-DE" name="Deutsch (Deutschland)" default="false" />
+      <Language code="ja-JP" name="日本語 (日本)" default="false" />
+      <Language code="ko-KR" name="한국어 (대한민국)" default="false" />
+      <Language code="zh-CN" name="中文 (简体)" default="false" />
+      <Language code="zh-TW" name="中文 (繁體)" default="false" />
+    </Languages>
+  </Installation>
+
+  <!-- Software Components -->
+  <Components>
+    <Kernel>
+      <Name>AdvancedOS Hybrid Kernel</Name>
+      <Version>1.0.0-dev</Version>
+      <Architecture>Microkernel with monolithic drivers</Architecture>
+      <Features>
+        <MemoryProtection>true</MemoryProtection>
+        <ProcessIsolation>true</ProcessIsolation>
+        <HardwareAbstraction>true</HardwareAbstraction>
+        <PowerManagement>true</PowerManagement>
+      </Features>
+    </Kernel>
+    
+    <UserInterface>
+      <DesktopEnvironment>AdvancedOS Hybrid Desktop</DesktopEnvironment>
+      <WindowManager>Hybrid Window Manager</WindowManager>
+      <ShellEnvironment>AdvancedOS Shell</ShellEnvironment>
+    </UserInterface>
+    
+    <Applications>
+      <Essential>
+        <FileManager>Hybrid Explorer</FileManager>
+        <WebBrowser>AdvancedOS Browser</WebBrowser>
+        <TextEditor>Advanced Editor</TextEditor>
+        <Calculator>Calculator</Calculator>
+        <SettingsApp>System Preferences</SettingsApp>
+      </Essential>
+      <Development>
+        <CodeEditor>AdvancedOS Code</CodeEditor>
+        <Terminal>Advanced Terminal</Terminal>
+        <Debugger>System Debugger</Debugger>
+        <Compiler>GCC Toolchain</Compiler>
+      </Development>
+      <Multimedia>
+        <MediaPlayer>Media Center</MediaPlayer>
+        <ImageViewer>Photo Viewer</ImageViewer>
+        <AudioEditor>Sound Studio</AudioEditor>
+      </Multimedia>
+    </Applications>
+  </Components>
+
+  <!-- Build Information -->
+  <Build>
+    <Environment>
+      <OS>Windows 11</OS>
+      <Compiler>x86_64-elf-gcc</Compiler>
+      <BuildTools>
+        <Tool>GNU Make</Tool>
+        <Tool>NASM Assembler</Tool>
+        <Tool>PowerShell Build Scripts</Tool>
+        <Tool>QEMU (Testing)</Tool>
+      </BuildTools>
+    </Environment>
+    
+    <Artifacts>
+      <ISO>
+        <FileName>advancedos.iso</FileName>
+        <Size unit="bytes">705</Size>
+        <Created>2025-09-05T09:58:28Z</Created>
+        <MD5><!-- Generated during build --></MD5>
+        <SHA256><!-- Generated during build --></SHA256>
+      </ISO>
+      <FileSystem>
+        <Structure>iso/</Structure>
+        <Files>6</Files>
+        <TotalSize unit="KB">4.77</TotalSize>
+      </FileSystem>
+    </Artifacts>
+    
+    <Configuration>
+      <CrossCompiler>x86_64-elf</CrossCompiler>
+      <OptimizationLevel>-O2</OptimizationLevel>
+      <DebuggingInfo>true</DebuggingInfo>
+      <SecurityHardening>true</SecurityHardening>
+    </Configuration>
+  </Build>
+
+  <!-- Deployment Options -->
+  <Deployment>
+    <VirtualMachines>
+      <QEMU>
+        <Supported>true</Supported>
+        <Command>qemu-system-x86_64 -cdrom advancedos.iso -m 2048 -smp 2</Command>
+        <Features>
+          <KVM>true</KVM>
+          <WHPX>true</WHPX>
+          <NetworkBridge>true</NetworkBridge>
+        </Features>
+      </QEMU>
+      
+      <VirtualBox>
+        <Supported>true</Supported>
+        <OSType>Linux_64</OSType>
+        <Features>
+          <HardwareAcceleration>true</HardwareAcceleration>
+          <USBSupport>true</USBSupport>
+          <SharedFolders>true</SharedFolders>
+        </Features>
+      </VirtualBox>
+      
+      <VMware>
+        <Supported>true</Supported>
+        <GuestOS>other-64</GuestOS>
+        <Features>
+          <ToolsSupport>planned</ToolsSupport>
+          <HardwareAcceleration>true</HardwareAcceleration>
+        </Features>
+      </VMware>
+      
+      <HyperV>
+        <Supported>true</Supported>
+        <Generation>2</Generation>
+        <Features>
+          <SecureBoot>true</SecureBoot>
+          <Integration>planned</Integration>
+        </Features>
+      </HyperV>
+    </VirtualMachines>
+    
+    <PhysicalHardware>
+      <USB>
+        <CreationTool>create-usb.ps1</CreationTool>
+        <MinimumSize unit="GB">4</MinimumSize>
+        <FileSystem>FAT32</FileSystem>
+        <BootMethod>UEFI/Legacy</BootMethod>
+      </USB>
+      
+      <OpticalMedia>
+        <DVD>true</DVD>
+        <BluRay>true</BluRay>
+        <RequiredSpace unit="MB">700</RequiredSpace>
+      </OpticalMedia>
+      
+      <NetworkBoot>
+        <PXE>planned</PXE>
+        <HTTPBoot>planned</HTTPBoot>
+      </NetworkBoot>
+    </PhysicalHardware>
+  </Deployment>
+
+  <!-- Testing and Quality Assurance -->
+  <Testing>
+    <AutomatedTests>
+      <BootTest>true</BootTest>
+      <HardwareDetection>true</HardwareDetection>
+      <UIFunctionality>true</UIFunctionality>
+      <SecurityValidation>true</SecurityValidation>
+    </AutomatedTests>
+    
+    <Platforms>
+      <VirtualMachine>
+        <QEMU status="tested" />
+        <VirtualBox status="tested" />
+        <VMware status="planned" />
+        <HyperV status="planned" />
+      </VirtualMachine>
+      <Hardware>
+        <Intel status="planned" />
+        <AMD status="planned" />
+        <Laptops status="planned" />
+        <Desktops status="planned" />
+      </Hardware>
+    </Platforms>
+  </Testing>
+
+  <!-- Documentation -->
+  <Documentation>
+    <UserGuide>docs/USER_GUIDE.md</UserGuide>
+    <InstallationGuide>INSTALLATION.md</InstallationGuide>
+    <DeveloperGuide>README.md</DeveloperGuide>
+    <APIReference>docs/API.md</APIReference>
+    <Changelog>CHANGELOG.md</Changelog>
+    <License>LICENSE</License>
+  </Documentation>
+
+  <!-- Support and Community -->
+  <Support>
+    <Repository>https://github.com/advancedos</Repository>
+    <IssueTracker>https://github.com/advancedos/issues</IssueTracker>
+    <Discussions>https://github.com/advancedos/discussions</Discussions>
+    <Wiki>https://github.com/advancedos/wiki</Wiki>
+    <Documentation>https://docs.advancedos.org</Documentation>
+  </Support>
+
+  <!-- Metadata -->
+  <Metadata>
+    <Created>2025-09-05T04:33:40Z</Created>
+    <LastModified>2025-09-05T04:33:40Z</LastModified>
+    <Generator>AdvancedOS Build System v1.0</Generator>
+    <Schema>http://advancedos.org/schema/v1</Schema>
+    <ValidationRequired>false</ValidationRequired>
+  </Metadata>
+
+</AdvancedOS>

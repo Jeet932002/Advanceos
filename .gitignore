@@ -1,0 +1,65 @@
+# Build artifacts
+*.o
+*.a
+*.so
+*.bin
+*.img
+*.iso
+*.elf
+*.map
+*.lst
+*.d
+
+# Compiled kernel
+kernel.bin
+bootloader.bin
+os.iso
+
+# Build directories
+build/
+bin/
+obj/
+dist/
+
+# Cross-compiler tools
+tools/cross/
+
+# QEMU files
+*.qcow2
+*.vmdk
+
+# Debug files
+*.gdb
+*.debug
+core
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS specific
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+*.out
+
+# Temporary files
+tmp/
+temp/
+
+# Documentation build
+docs/_build/
+docs/html/
+docs/latex/
+
+# Test coverage
+coverage/
+*.gcov
+*.gcda
+*.gcno
