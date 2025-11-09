@@ -130,6 +130,10 @@ debug: iso
 	@echo "Starting AdvancedOS in debug mode..."
 	qemu-system-x86_64 -cdrom $(BIN_DIR)/advancedos.iso -s -S -nographic
 
+# Serial output
+serial: iso
+	qemu-system-x86_64 -cdrom $(BIN_DIR)/advancedos.iso -serial file:serial.log -nographic
+
 # Clean build
 clean:
 	@echo "Cleaning build artifacts..."
